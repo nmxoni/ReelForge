@@ -6,7 +6,7 @@ This public repo holds the FFmpeg worker that ReelForge uses for media analysis,
 
 - `render.yaml`: Render Blueprint (free web service).
 - `workers/ffmpeg-worker/hf-space/Dockerfile`: worker image with FFmpeg and Bun.
-- `workers/ffmpeg-worker/src/`: worker source code.
+- `workers/ffmpeg-worker/src.b64/part-00` .. `part-09`: worker source code, stored as a base64 tar.gz pack to keep the repo small. The Dockerfile unpacks it into `/app/workers/ffmpeg-worker/src`.
 - `src/worker/adapters/processing/types.ts`, `src/shared/analysis.ts`: shared types used by the worker.
 
 ## Deploy on Render (free)
