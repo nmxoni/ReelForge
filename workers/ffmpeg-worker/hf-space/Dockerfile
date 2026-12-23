@@ -11,7 +11,13 @@ RUN apt-get update \
 
 WORKDIR /app
 
-COPY workers/ffmpeg-worker/src ./workers/ffmpeg-worker/src
+# The worker source files are stored base64-packed to keep the repo small.
+# Unpack them into /app/workers/ffmpeg-worker/src.
+COPY workers/ffmpeg-worker/src.b64 /tmp/worker-src.b64
+RUN mkdir -p workers/ffmpeg-worker/src \
+  && cat /tmp/worker-src.b64/part-* | base64 -d | tar -xzf - -C /app \
+  && rm -rf /tmp/worker-src.b64
+
 COPY src/worker/adapters/processing/types.ts ./src/worker/adapters/processing/types.ts
 COPY src/shared/analysis.ts ./src/shared/analysis.ts
 
