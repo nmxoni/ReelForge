@@ -1,0 +1,16 @@
+# Render Blueprint for the ReelForge FFmpeg worker (free web service).
+# Use: in Render choose New > Blueprint and pick this repo.
+# Enter WORKER_TOKEN when asked.
+services:
+  - type: web
+    name: reelforge-ffmpeg-worker
+    runtime: docker
+    plan: free
+    dockerfilePath: ./workers/ffmpeg-worker/hf-space/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: WORKER_TOKEN
+        sync: false
+      - key: FFMPEG_WORKER_HOST
+        value: 0.0.0.0
